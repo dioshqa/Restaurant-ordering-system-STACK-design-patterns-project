@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STACK — Burger House</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--ink:#191919;--paper:#f7f4ed;--orange:#ff5a24;--yellow:#ffd447;--muted:#77736d;--line:#e6e0d5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+button{font:inherit;cursor:pointer;border:0}.wrap{max-width:1180px;margin:auto;padding:0 28px}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font:700 30px 'Space Grotesk';letter-spacing:-2px}.logo span{color:var(--orange)}
+nav{display:flex;gap:30px;font-size:14px;font-weight:700}nav a{color:inherit;text-decoration:none}
+.cart-btn{background:var(--ink);color:white;padding:13px 18px;border-radius:999px;font-weight:700}
+.hero{padding:55px 0 42px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:2px;font-weight:800;color:var(--orange);text-transform:uppercase}
+h1{font:700 clamp(48px,7vw,86px)/.95 'Space Grotesk';letter-spacing:-5px;margin:17px 0 20px;max-width:650px}
+h1 em{font-style:normal;color:var(--orange)}
+.hero p{color:var(--muted);line-height:1.65;max-width:440px}
+.hero-visual{height:350px;border-radius:28px;background:var(--yellow);position:relative;display:grid;place-items:center;overflow:hidden}
+.hero-visual:before,.hero-visual:after{content:"";position:absolute;border:2px solid rgba(25,25,25,.12);border-radius:50%;width:360px;height:360px}
+.hero-visual:after{width:260px;height:260px}
+.burger-art{font-size:190px;filter:drop-shadow(0 18px 8px #a66b2b55);transform:rotate(-10deg);z-index:1}
+.sticker{position:absolute;right:22px;top:22px;background:var(--orange);color:#fff;border-radius:50%;width:88px;height:88px;display:grid;place-items:center;text-align:center;font-weight:800;font-size:12px;transform:rotate(12deg);z-index:2}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:35px 0 22px}
+h2{font:700 38px 'Space Grotesk';letter-spacing:-2px;margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:13px;font-weight:700}.filter.active{background:var(--ink);color:white;border-color:var(--ink)}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:70px}
+.item{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;transition:.2s}.item:hover{transform:translateY(-4px);box-shadow:0 12px 30px #19191910}
+.food{height:170px;border-radius:14px;display:grid;place-items:center;font-size:100px;position:relative;overflow:hidden}
+.food.orange{background:#ffe1d3}.food.yellow{background:#fff0b9}.food.green{background:#dcebd8}.food.pink{background:#f5dce3}
+.tag{position:absolute;top:12px;left:12px;background:#fff;border-radius:999px;padding:6px 10px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}
+.item-info{padding:14px 4px 3px}.item h3{font:700 20px 'Space Grotesk';margin:0 0 7px}.desc{font-size:12px;color:var(--muted);min-height:34px;line-height:1.4}
+.item-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:15px}.price{font-weight:800;font-size:18px}.add{background:var(--orange);color:#fff;border-radius:50%;width:39px;height:39px;font-size:24px;line-height:1}
+footer{background:var(--ink);color:white;padding:35px 0;margin-top:10px}.footer-in{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-in p{color:#aaa;font-size:13px}
+.overlay{position:fixed;inset:0;background:#0008;z-index:5;display:none;justify-content:flex-end}.overlay.open{display:flex}
+.drawer{background:var(--paper);width:min(440px,100%);height:100%;padding:26px;overflow:auto;box-shadow:-15px 0 40px #0002}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.drawer h2{font-size:29px}
+.close{background:#eae4d9;width:38px;height:38px;border-radius:50%;font-size:22px}
+.cart-list{padding:12px 0}.cart-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.cart-emoji{width:54px;height:54px;background:#fff;border-radius:12px;display:grid;place-items:center;font-size:30px}.cart-detail{flex:1}.cart-detail b{display:block}.cart-detail small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:9px}.qty button{width:25px;height:25px;border-radius:50%;background:#e9e2d7;font-weight:800}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:20px;padding:18px 0}
+.checkout{width:100%;background:var(--orange);color:#fff;padding:16px;border-radius:999px;font-weight:800}.empty{text-align:center;padding:55px 10px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:8;padding:18px}.modal.open{display:grid}.modal-card{background:var(--paper);border-radius:22px;padding:28px;width:min(440px,100%)}.modal-card h2{font-size:30px;margin-bottom:8px}.modal-card p{color:var(--muted);font-size:13px;line-height:1.5}
+.field{display:block;margin:14px 0;font-size:12px;font-weight:700}.field input,.field select{display:block;width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:6px;font:inherit}
+.notice{font-size:11px;color:var(--muted);margin-top:12px}.success{text-align:center;padding:25px 5px}.success .check{font-size:60px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:38px}.hero-visual{height:270px}.burger-art{font-size:145px}.menu{grid-template-columns:repeat(2,1fr)}nav{display:none}}
+@media(max-width:520px){.wrap{padding:0 17px}header{height:70px}.logo{font-size:26px}h1{letter-spacing:-3px}.section-head{display:block}.filters{margin-top:17px}.menu{grid-template-columns:1fr 1fr;gap:10px}.food{height:125px;font-size:72px}.item{padding:9px}.item h3{font-size:16px}.desc{font-size:11px}.price{font-size:15px}.add{width:34px;height:34px}.hero-visual{height:235px}.burger-art{font-size:125px}.sticker{width:68px;height:68px;font-size:10px}.footer-in{display:block}}
+ .food img,.hero-visual img{width:100%;height:100%;object-fit:cover;display:block}.hero-visual img{position:absolute;inset:0;z-index:1}.food{height:auto;aspect-ratio:1.5;cursor:pointer}.cart-emoji img{width:100%;height:100%;object-fit:cover;border-radius:10px}.custom-card{max-height:92vh;overflow:auto;width:min(520px,100%)}.custom-card img{width:100%;border-radius:14px;display:block}.custom-card label{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px}.custom-card input{accent-color:var(--orange)}.custom-card h3{margin:15px 0 5px}.custom-card .close{float:right;margin-bottom:8px}.customize{background:var(--orange);color:white;border-radius:999px;padding:10px 15px;font-weight:700} 
+.page[hidden], [hidden]{display:none!important}.hero.page{display:grid}.home-more{grid-column:1/-1;margin-top:24px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0}.feature-grid.two{grid-template-columns:repeat(2,1fr)}.feature,.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;color:inherit;text-decoration:none}.feature img,.about-photo{width:100%;border-radius:14px;display:block}.feature span{color:var(--orange);font-weight:700}.banner{background:var(--yellow);padding:30px;border-radius:22px;margin:30px 0}.cta{display:inline-block;background:var(--ink);color:white;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700}.info{padding:55px 0;min-height:60vh}.info p{line-height:1.6;color:var(--muted)}.info h2{margin:12px 0}.panel{max-width:760px}.field textarea{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit}nav{gap:14px;flex-wrap:wrap}nav a.active{color:var(--orange);text-decoration:underline;text-underline-offset:6px}header{gap:12px;height:auto;min-height:82px;padding:14px 0;flex-wrap:wrap}@media(max-width:900px){nav{display:flex;order:3;width:100%;overflow:auto;flex-wrap:nowrap;white-space:nowrap;padding:8px 0}.feature-grid,.feature-grid.two{grid-template-columns:1fr}.hero.page{grid-template-columns:1fr}.info{padding:30px 0}}
+
+.founder-head{font:700 clamp(38px,6vw,76px)/1.02 'Space Grotesk',Arial,sans-serif;letter-spacing:-.045em}.founder-head em{color:var(--orange);font-style:normal}.founder-intro{font-size:20px}.founder-portrait{margin:28px 0 40px;background:var(--ink);border-radius:24px;overflow:hidden}.founder-portrait img{display:block;width:100%;height:auto}.founder-portrait figcaption{padding:15px 22px;color:#fff;font-size:12px;letter-spacing:1px}.founder-grid,.founder-story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 40px}.founder-grid article{background:var(--ink);color:white;padding:24px;border-radius:18px}.founder-grid span{color:var(--orange);font-size:12px;font-weight:800}.founder-grid h3{font-size:23px;margin:12px 0 5px}.founder-grid p{color:#ddd;margin:0}.founder-story{grid-template-columns:repeat(2,minmax(0,1fr))}.founder-story article{background:white;border:1px solid var(--line);border-radius:20px;padding:28px}.founder-story h3{font-size:30px;line-height:1.1}.founder-banner{background:var(--orange);border-radius:20px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.founder-banner h3{font:700 clamp(24px,4vw,42px) 'Space Grotesk',Arial,sans-serif;margin:0}.founder-note{font-size:12px}@media(max-width:700px){.founder-grid,.founder-story{grid-template-columns:1fr}.founder-portrait{border-radius:14px}}
+#checkoutContent{max-height:calc(100vh - 36px);overflow-y:auto;position:relative}#checkoutContent .close{float:right}#checkoutContent [hidden]{display:none!important}
+.item-info h3{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.drink-sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 20px}.drink-sizes button{background:transparent;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);display:grid;gap:4px;text-align:center}.drink-sizes button[aria-pressed=true]{border:2px solid var(--orange);background:#fff1e8}.drink-sizes strong{font-size:22px}.drink-sizes small{font-size:12px;color:var(--muted)}.food{display:block;position:relative;background:#f8e6d5!important}.food img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}.cart-emoji img{object-fit:contain}</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">STACK<span>.</span></div>
+  <nav aria-label="Main navigation"><a href="#home" data-page="home">Home</a><a href="#menu" data-page="menu">Menu</a><a href="#about" data-page="about">About us</a><a href="#contact" data-page="contact">Contact</a><a href="#orders" data-page="orders">My orders</a><a href="#account" data-page="account">Account</a></nav>
+  <button class="cart-btn" onclick="openCart()">YOUR BAG <span id="cartCount">0</span> · <span id="cartTopTotal">$0.00</span></button>
+</header>
+<section class="hero page" id="home">
+  <div><div class="eyebrow">GOOD FOOD. LOUD FLAVOUR.</div>
+    <h1>BIG BITES.<br><em>NO</em> BORING.</h1>
+    <p>Smash burgers, crispy fries and cold drinks. Made fresh, stacked high, and always worth the mess.</p>
+    <button class="cart-btn" style="background:var(--orange);margin-top:12px" onclick="location.hash='menu'">EXPLORE MENU ↓</button>
+  </div>
+  <div class="hero-visual"><div class="sticker">FRESH<br>ALL DAY</div><img src="/images/1.jpg?v=15" alt="Classic Burger"></div>
+<div class="home-more"><div class="eyebrow">THE STACK PICKS</div><h2>Meet our signature picks.</h2><div class="feature-grid"><a class="feature" href="#menu"><img src="/images/1.jpg?v=15" alt="Classic Burger"><h3>Classic Burger</h3><span>Explore menu →</span></a><a class="feature" href="#menu"><img src="/images/5.jpg?v=15" alt="Cheese Fries"><h3>Cheese Fries</h3><span>Explore menu →</span></a><a class="feature" href="#menu"><img src="/images/9.jpg?v=15" alt="Burger Combo"><h3>Classic Combo</h3><span>Explore menu →</span></a></div><div class="banner"><h2>Better together.</h2><p>Discover our four burger combos.</p><a class="cta" href="#menu">Explore combos →</a></div></div></section>
+<section class="page" id="menu">
+ <div class="section-head"><div><div class="eyebrow">PICK YOUR FAVOURITE</div><h2>THE MENU<span style="color:var(--orange)">.</span></h2></div>
+ <div class="filters" id="filters"><button class="filter active" data-cat="All">All</button><button class="filter" data-cat="Burgers">Burgers</button><button class="filter" data-cat="Sides">Sides</button><button class="filter" data-cat="Drinks">Drinks</button><button class="filter" data-cat="Combos">Combos</button></div></div>
+ <input id="searchMenu" placeholder="Search menu" oninput="renderMenu()" style="padding:12px;margin-bottom:15px"><div class="menu" id="menuGrid"></div>
+</section>
+
+<section class="page info" id="about">
+<div class="eyebrow">THE STACK STORY · ALMATY, KAZAKHSTAN</div>
+<h2 class="founder-head">More than a burger.<br><em>This is STACK.</em></h2>
+<p class="founder-intro">Born in Almaty. Inspired by American street culture. Built for everyone.</p>
+<figure class="founder-portrait"><img src="/images/founders.jpg?v=15" alt="STACK co-founders in restaurant uniforms"><figcaption>THE PEOPLE BEHIND THE STACK · Concept team portrait</figcaption></figure>
+<div class="eyebrow">MEET THE FOUNDERS</div><div class="founder-grid">
+<article><span>01 / CO-FOUNDER</span><h3>Akniyet Myrzaliyeva</h3><p>Customer Experience &amp; Development</p></article>
+<article><span>02 / CO-FOUNDER</span><h3>Yerasyl Sauletbek</h3><p>Operations &amp; Strategy</p></article>
+<article><span>03 / CO-FOUNDER</span><h3>Diana Aubakirova</h3><p>Creative Direction &amp; Brand Identity</p></article></div>
+<div class="founder-story"><article><div class="eyebrow">01 / OUR STORY</div><h3>Good food. Good people. No boring burgers.</h3><p>STACK Burger House started with three young creators from Almaty and one simple idea: burgers should never be boring. Inspired by American burger culture, streetwear, music and the energy of city life, we imagined a place where bold flavours, creative freedom and good company come together.</p><p>Our concept is about bringing people together over food that feels personal, generous and full of character.</p></article><article><div class="eyebrow">02 / OUR PHILOSOPHY</div><h3>Built different. Stacked better.</h3><p>Every burger should be as unique as the person ordering it. Choose your favourite ingredients, skip what you don't like and build your own perfect stack. We believe in quality over shortcuts, creativity without limits and making every order an experience.</p><p>From Almaty, with attitude. Three founders, one shared vision.</p></article></div>
+<div class="founder-banner"><h3>STAY HUNGRY. STACK HIGH.</h3><a class="cta" href="#menu">Discover the menu</a></div><p class="founder-note">STACK is a fictional restaurant concept created for an educational software project. The team portrait is AI-generated from reference photos.</p></section>
+<section class="page info" id="contact"><div class="eyebrow">SAY HELLO</div><h2>Contact us.</h2><p>Demo opening hours: Monday–Sunday, 11:00–23:00. No real restaurant address or support team.</p><form class="panel" id="feedbackForm"><label class="field">Name<input required maxlength="80"></label><label class="field">Email<input type="email" required></label><label class="field">Message<textarea required maxlength="1000" rows="5"></textarea></label><button class="cta">Save demo feedback</button><p id="feedbackStatus" role="status"></p></form></section>
+<section class="page info" id="account"><h2>Your account.</h2><p id="who"></p><div class="panel"><label class="field">Username<input id="username"></label><label class="field">Password<input id="password" type="password"></label><button class="cart-btn" onclick="auth('login')">Sign in</button> <button class="cart-btn" onclick="auth('register')">Register</button> <button class="cart-btn" onclick="logout()">Sign out</button></div></section><section class="page info" id="orders"><div class="eyebrow">YOUR STACK HISTORY</div><h2>My orders.</h2><p>Review, cancel or restore orders using the Java Memento pattern.</p><div id="history" style="padding:20px 0 50px"></div></section>
+</div>
+<footer id="footer"><div class="wrap footer-in"><div><div class="logo">STACK<span>.</span></div><p>Made for the hungry. Demo restaurant</p></div><p>MON–SUN · 11:00–23:00<br>© 2026 STACK BURGER HOUSE</p></div></footer>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><aside class="drawer">
+ <div class="drawer-head"><h2>Your bag<span style="color:var(--orange)">.</span></h2><button class="close" onclick="closeCart()">×</button></div>
+ <div id="cartItems" class="cart-list"></div><div id="cartFooter"></div>
+</aside></div>
+<div class="modal" id="checkoutModal"><div class="modal-card" id="checkoutContent">
+ <button class="close" onclick="$('checkoutModal').classList.remove('open')" aria-label="Close checkout">×</button><h2>Almost there<span style="color:var(--orange)">.</span></h2><p>Choose delivery or pickup and your payment method.</p>
+ <label class="field">Your name<input id="customerName" placeholder="Name" required></label>
+ <label class="field">Phone number<input id="customerPhone" placeholder="+7 777 000 00 00" required></label>
+ <label class="field">Order type<select id="fulfilment"><option value="pickup">Pickup</option><option value="delivery">Delivery</option></select></label>
+ <label class="field" id="addressField" hidden>Street and building<input id="address" maxlength="200" placeholder="e.g. Abay Ave, 25"></label>
+ <div id="deliveryExtras" hidden><label class="field">Apartment / entrance / floor<input id="apartment" maxlength="100" placeholder="Apartment 12, entrance 2, floor 3"></label><label class="field">Courier instructions<input id="courier" maxlength="150" placeholder="Intercom or landmark"></label></div>
+ <label class="field">Payment method<select id="payment"><option>Card (demo)</option><option>Cash</option></select></label>
+ <p id="fulfilmentSummary"></p><button class="checkout" onclick="placeOrder()">PLACE ORDER · <span id="checkoutTotal">$0.00</span></button>
+ <div class="notice">Demo checkout: no real payment is processed.</div>
+</div></div>
+<div class="modal" id="customModal" onclick="if(event.target===this)closeCustom()"><div class="modal-card custom-card" id="customContent"></div></div><script>
+let products=[],cart={},cat='All';const $=id=>document.getElementById(id),money=n=>'$'+Number(n).toFixed(2),emoji=p=>({Burgers:'🍔',Sides:'🍟',Drinks:'🥤',Combos:'🍔🍟'})[p.category];
+async function api(path,body){let r=await fetch('/api/'+path,body===undefined?{}:{method:'POST',body});let data=await r.json();if(!r.ok)throw Error(data.error);return data;}
+const ingredients=['Lettuce','Onion','Tomato','Pickles','House sauce'];
+const descriptions=['Beef patty, fresh vegetables and house sauce.','Beef patty with melted cheese and fresh vegetables.','Beef patty with mushrooms and cheese.','Golden crispy fries.','Golden fries with cheese sauce.','Classic cola served cold.','Refreshing lemon-lime soda.','Bright orange soda.','Burger, fries and a cold drink.'];
+function renderMenu(){$('menuGrid').innerHTML=products.filter(p=>(cat==='All'||p.category===cat)&&p.name.toLowerCase().includes(($('searchMenu')?.value||'').toLowerCase())).map(p=>`<article class="item"><div class="food" onclick="openCustom(${p.id})"><img src="/images/${p.image||p.id}.jpg?v=15" alt="${esc(p.name)}"></div><div class="item-info"><h3>${esc(p.name)}</h3><div class="desc">${esc(p.description||descriptions[p.id-1]||"")}</div><div class="item-bottom"><span class="price">${money(p.price)}</span><button class="customize" onclick="openCustom(${p.id})">Customize +</button></div></div></article>`).join('');}
+let selected,quantity=1,drinkSize="S"; const volumes={S:350,M:450,L:550}, weights={S:100,M:150,L:200}; const sized=p=>["Drinks","Sides","Combos"].includes(p.category); function chooseSize(size){drinkSize=size;document.querySelectorAll(".drink-sizes button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.size===size)));if(selected.category==="Drinks") {const img=$("customContent").querySelector("img"); const n=selected.image||selected.id; if([6,7,8,15,16,17].includes(n)) img.src=`/images/${n}-${size}.jpg?v=15`;}customTotal()}
+function openCustom(id){selected=products.find(p=>p.id===id);if(!selected){alert("Item unavailable");return;}quantity=1;drinkSize="S";let burger=["Burgers","Combos"].includes(selected.category),food=selected.category!=="Drinks";$('customContent').innerHTML=`<button class="close" onclick="closeCustom()">×</button><img src="/images/${selected.image||id}.jpg?v=15" alt="${esc(selected.name)}"><h2>${esc(selected.name)}</h2><p>${esc(selected.description||descriptions[id-1]||"")}</p>${burger?'<h3>Remove ingredients (free)</h3>'+ingredients.map((n,i)=>`<label><input type="checkbox" id="r${i}" onchange="customTotal()"> No ${n}</label>`).join(''):''}${food?'<h3>Extra toppings</h3><label><input type="checkbox" id="extraC" onchange="customTotal()"> Extra cheese +$1.00</label><label><input type="checkbox" id="extraS" onchange="customTotal()"> Special sauce +$0.75</label>':''}${sized(selected)?'<h3>Choose your size</h3><div class="drink-sizes">'+Object.entries(food?weights:volumes).map(([size,ml])=>`<button type="button" data-size="${size}" aria-pressed="${size===drinkSize}" onclick="chooseSize(this.dataset.size)"><strong>${size}</strong><small>${ml} ${food?"g":"ml"}</small></button>`).join('')+'</div>':''}${selected.category==="Combos"?'<h3>Choose your drink (350 ml)</h3><select id="comboDrink">'+products.filter(p=>p.category==="Drinks").map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')+'</select>':''}<div class="total"><div class="qty"><button onclick="quantity=Math.max(1,quantity-1);customTotal()">−</button><span id="customQty">1</span><button onclick="quantity=Math.min(99,quantity+1);customTotal()">+</button></div><span id="customPrice"></span></div><button class="checkout" onclick="addItem()">ADD TO BAG</button>`;$('customModal').classList.add('open');chooseSize('S')}
+function closeCustom(){$('customModal').classList.remove('open')}
+function options(){return [+$('extraC')?.checked||0,+$('extraS')?.checked||0,ingredients.map((_,i)=>$('r'+i)?.checked?'1':'0').join('')]}
+function customTotal(){let [c,s]=options();$('customQty').textContent=quantity;$('customPrice').textContent=money((selected.price+c+s*.75)*quantity)}
+$('filters').onclick=e=>{let b=e.target.closest('button');if(!b)return;cat=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderMenu()};
+function addItem(){let [c,s,mask]=options(),k=[selected.id,c,s,mask,sized(selected)?drinkSize:"N",$("comboDrink")?.value||0].join('-');cart[k]=Math.min(99,(cart[k]||0)+quantity);updateCart();closeCustom()}
+function rows(){return Object.entries(cart).map(([k,qty])=>{let [id,c,s,mask,size,drink]=k.split('-');id=+id;c=+c;s=+s;let p=products.find(x=>x.id===id),removed=ingredients.filter((_,i)=>mask[i]==='1');return {k,id,c,s,mask,size,drink,qty,name:p.name+(volumes[size]?` · ${p.category==="Combos"?"Fries ":""}${size} (${p.category==="Drinks"?volumes[size]+" ml":weights[size]+" g"})`:"")+(+drink?" + "+products.find(x=>x.id===+drink)?.name+" (350 ml)":"")+(c?' + Cheese':'')+(s?' + Sauce':'')+(removed.length?' · No '+removed.join(', '):''),image:p.image,price:p.price+c+s*.75}})}
+function total(){return rows().reduce((a,p)=>a+p.price*p.qty,0)}
+function change(k,d){cart[k]=Math.min(99,cart[k]+d);if(cart[k]<=0)delete cart[k];updateCart()}
+function updateCart(){let r=rows();$('cartCount').textContent=r.reduce((a,p)=>a+p.qty,0);$('cartTopTotal').textContent=money(total());$('cartItems').innerHTML=r.map(p=>`<div class="cart-row"><div class="cart-emoji"><img src="/images/${p.image||p.id}.jpg?v=15" alt=""></div><div class="cart-detail"><b>${esc(p.name)}</b><small>${money(p.price)}</small></div><div class="qty"><button onclick="change('${p.k}',-1)">−</button>${p.qty}<button onclick="change('${p.k}',1)">+</button></div></div>`).join('')||'<div class="empty">Your bag is empty.</div>';$('cartFooter').innerHTML=r.length?`<div class="total">Total <span>${money(total())}</span></div><button class="checkout" onclick="openCheckout()">CHECKOUT →</button>`:''}
+function openCart(){$('cartOverlay').classList.add('open')}function closeCart(){$('cartOverlay').classList.remove('open')}function openCheckout(){if(!rows().length)return;closeCart();updateFulfilment();$('checkoutTotal').textContent=money(total());$('checkoutModal').classList.add('open')}
+$('checkoutModal').onclick=e=>{if(e.target===$('checkoutModal'))$('checkoutModal').classList.remove('open')};
+let busy=false;async function placeOrder(){if(busy||!rows().length)return;if(!$('customerName').reportValidity()||!$('customerPhone').reportValidity())return;if($('fulfilment').value==='delivery'&&!$('address').value.trim()){$('address').focus();$('address').reportValidity();return;}busy=true;try{let o=await api('orders',[[$('payment').value==='Cash'?'cash':'card',encodeURIComponent($('customerName').value),encodeURIComponent($('customerPhone').value),$('fulfilment').value,encodeURIComponent($('fulfilment').value==='delivery'?['Almaty',$('address').value,$('apartment').value,$('courier').value].filter(Boolean).join(', '):'')].join('|'),...rows().map(p=>[p.id,p.qty,p.c,p.s,p.mask,p.size,p.drink].join(','))].join('\n'));cart={};updateCart();closeCart();$('checkoutModal').classList.remove('open');await loadHistory();location.hash='orders';}catch(e){alert(e.message)}finally{busy=false}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function loadHistory(){let data=await api('orders');$('history').innerHTML=data.slice().reverse().map(o=>`<article class="item" style="margin-bottom:12px"><h3>Order #${o.id} · ${money(o.total)}</h3><p>${o.items.map(esc).join(' · ')}</p><p>${esc(o.customer)} · ${esc(o.fulfilment)} ${esc(o.address)}</p><p>${o.cancelled?'CANCELLED':o.stage} · ${o.payment} (demo)</p><button class="cart-btn" onclick="action(${o.id},'${o.cancelled?'undo':'cancel'}')">${o.cancelled?'UNDO CANCELLATION':'CANCEL ORDER'}</button></article>`).join('')||'<p>No orders yet.</p>'}
+async function action(id,a){try{await api('orders/'+id+'/'+a,'');await loadHistory()}catch(e){alert(e.message)}}
+function route(){let key=location.hash.slice(1)||'home';if(!document.querySelector('.page[id="'+CSS.escape(key)+'"]'))key='home';document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==key);document.querySelectorAll('nav a').forEach(a=>{a.classList.toggle('active',a.dataset.page===key);if(a.dataset.page===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+function updateFulfilment(){let delivery=$('fulfilment').value==='delivery';$('addressField').hidden=!delivery;$('address').required=delivery;$('deliveryExtras').hidden=!delivery;$('fulfilmentSummary').textContent=delivery?'Almaty delivery · 30–60 min · Free (demo)':'Pickup · 15–25 min · Free (demo)';}
+$('fulfilment').onchange=updateFulfilment;
+$('feedbackForm').onsubmit=e=>{e.preventDefault();$('feedbackStatus').textContent='Demo feedback recorded on this page only; no message was sent.';e.target.reset()};
+
+(async()=>{try{products=await api('menu');renderMenu();updateCart();await refreshAccount();await loadHistory()}catch(e){$('menuGrid').textContent='Start Java WebServer first: '+e.message}})();
+
+async function auth(mode){try{let result=await api(mode,$('username').value+'\n'+$('password').value);if(result.role==='admin'){location.replace('/admin');return;}$('password').value='';await refreshAccount();await loadHistory()}catch(e){alert(e.message)}}
+async function logout(){await api('logout','');await refreshAccount();await loadHistory()}
+let account='';async function refreshAccount(){let session=await api('account');if(session.role==='admin'){location.replace('/admin');return;}account=session.user;$('who').textContent=account?'Signed in as '+account:'Sign in to place orders';renderMenu();}
+window.addEventListener('hashchange',()=>{if(location.hash==='#orders')loadHistory()});
+</script></body></html>
