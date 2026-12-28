@@ -1,0 +1,16 @@
+# Java compiled files
+*.class
+*.log
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Temporary / HSQLDB locks
+*.lck
+*.tmp
